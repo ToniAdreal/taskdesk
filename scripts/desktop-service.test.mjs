@@ -93,5 +93,5 @@ test('KIT_WRAPPER: runs the kit with the bundled Node, through links too', () =>
 
 test('junkFile: source maps, TypeScript files and readmes go; code, data and licenses stay', () => {
   for (const f of ['zod/index.js.map', '@anthropic-ai/sdk/src/index.ts', 'hono/dist/types/index.d.ts', 'a/b.d.mts', 'a/b.cts', 'pino/README.md', 'ajv/CHANGELOG.md', 'x/docs/../HISTORY.markdown', 'y/readme.zh-CN.md', 'z/Security.md']) assert.equal(junkFile(f), true, f);
-  for (const f of ['zod/index.js', 'a/b.mjs', 'a/b.cjs', 'a/package.json', 'a/LICENSE.md', 'a/LICENSE', 'a/NOTICE.md', 'a/skills/browser.md', 'a/data.json', 'typescript/lib/lib.es2020.d.ts', 'a/tsconfig.json', 'a/file.tsx.txt']) assert.equal(junkFile(f), false, f);
+  for (const f of ['zod/index.js', 'a/b.mjs', 'a/b.cjs', 'a/package.json', 'a/LICENSE.md', 'a/LICENSE', 'a/NOTICE.md', 'a/skills/browser.md', 'a/data.json', 'typescript/lib/lib.es2020.d.ts', 'x/node_modules/typescript/lib/lib.d.ts', 'a/tsconfig.json', 'a/file.tsx.txt']) assert.equal(junkFile(f), false, f);
 });

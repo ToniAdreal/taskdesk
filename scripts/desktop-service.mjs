@@ -148,13 +148,12 @@ export function nodePtyDrop(entries, platform) {
 /**
  * Files of node_modules the app never reads (path below node_modules, `/` separators): source maps, TypeScript sources
  * and type files (Node does not strip types below node_modules, so it never runs them), and the readme-style docs.
- * License and notice files stay. The `typescript` package keeps its files (its compiler reads lib.*.d.ts at runtime).
+ * License and notice files stay. A `typescript` package (also a nested one) keeps its files (its compiler reads lib.*.d.ts at runtime).
  * About 50 MB on disk. Pure.
  */
 export function junkFile(rel) {
   const parts = String(rel).split('/');
-  const top = parts[0]?.startsWith('@') ? parts.slice(0, 2).join('/') : parts[0];
-  if (top === 'typescript') return false;
+  if (parts[0] === 'typescript' || parts.some((p, i) => p === 'typescript' && parts[i - 1] === 'node_modules')) return false;
   const base = parts[parts.length - 1];
   if (/\.(map|ts|mts|cts)$/i.test(base)) return true;
   return /^(readme|changelog|changes|history|contributing|code_of_conduct|security|migration|upgrading)(\.[\w-]+)*\.(md|markdown)$/i.test(base);

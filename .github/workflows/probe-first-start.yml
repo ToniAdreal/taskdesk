@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   probe:
-    runs-on: macos-15
+    runs-on: depot-macos-26
     timeout-minutes: 25
     steps:
       - name: First start of the official app, screenshots and samples
